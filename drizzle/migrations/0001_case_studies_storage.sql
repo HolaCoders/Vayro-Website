@@ -1,0 +1,4 @@
+create policy "Case files readable" on storage.objects for select to anon, authenticated using (bucket_id = 'case-studies');
+create policy "Admins upload case files" on storage.objects for insert to authenticated with check (bucket_id = 'case-studies' and public.has_role(auth.uid(),'admin'));
+create policy "Admins update case files" on storage.objects for update to authenticated using (bucket_id = 'case-studies' and public.has_role(auth.uid(),'admin'));
+create policy "Admins delete case files" on storage.objects for delete to authenticated using (bucket_id = 'case-studies' and public.has_role(auth.uid(),'admin'));
