@@ -7,10 +7,10 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { SiteHeader } from '@/components/marketing/site';
-import { caseStudiesQuery, KIND_LABEL, uploadCaseFile, type CaseKind, type CaseStudy } from '@/lib/case-studies';
+import { caseStudiesQuery, KIND_LABEL, SERVICE_TAGS, uploadCaseFile, type CaseKind, type CaseStudy } from '@/lib/case-studies';
 
 export const Route = createFileRoute('/_authenticated/admin')({
-  head: () => ({ meta: [{ title: 'Administrar casos | VAYRO' }, { name: 'robots', content: 'noindex' }] }),
+  head: () => ({ meta: [{ title: 'Administrar portafolio | VAYRO' }, { name: 'robots', content: 'noindex' }] }),
   component: Admin,
 });
 
@@ -58,11 +58,11 @@ function Admin() {
   if (!isAdmin) return <main><SiteHeader/><div className="site-container py-20"><h1 className="font-display text-3xl">Sin acceso</h1><p className="mt-3 text-muted-foreground">Esta cuenta no tiene permiso para administrar casos.</p><Button className="mt-6" variant="outline" onClick={signOut}>Cerrar sesión</Button></div></main>;
 
   return <main><SiteHeader/><div className="site-container py-14">
-    <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="font-display text-4xl">Casos de estudio</h1><div className="flex gap-2"><Button onClick={() => { setImage(null); setPdf(null); setMsg(''); setDraft({ ...empty, sort_order: (list.data?.length ?? 0) + 1 }); }}>Nuevo proyecto</Button><Button variant="outline" onClick={signOut}>Cerrar sesión</Button></div></div>
+    <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="font-display text-4xl">Portafolio</h1><div className="flex gap-2"><Button onClick={() => { setImage(null); setPdf(null); setMsg(''); setDraft({ ...empty, sort_order: (list.data?.length ?? 0) + 1 }); }}>Nuevo proyecto</Button><Button variant="outline" onClick={signOut}>Cerrar sesión</Button></div></div>
     {draft && <form onSubmit={save} className="mt-8 grid gap-4 rounded-lg border border-border p-6 md:grid-cols-2">
       <div className="md:col-span-2"><Label htmlFor="t">Título</Label><Input id="t" required value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })}/></div>
       <div><Label htmlFor="k">Etiqueta</Label><select id="k" className="h-10 w-full rounded-md border border-input bg-background px-3" value={draft.kind} onChange={e => setDraft({ ...draft, kind: e.target.value as CaseKind })}><option value="real">Proyecto real</option><option value="simulation">Simulación</option></select></div>
-      <div><Label htmlFor="c">Categoría</Label><Input id="c" value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })} placeholder="Inmobiliario, Branding…"/></div>
+      <div><Label htmlFor="c">Categoría</Label><select id="c" className="h-10 w-full rounded-md border border-input bg-background px-3" value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })}><option value="">Sin etiqueta</option>{SERVICE_TAGS.map(t => <option key={t} value={t}>{t}</option>)}</select></div>
       <div className="md:col-span-2"><Label htmlFor="s">Servicios</Label><Input id="s" value={draft.services} onChange={e => setDraft({ ...draft, services: e.target.value })} placeholder="Campaña · Landing page · Prospectos"/></div>
       <div className="md:col-span-2"><Label htmlFor="d">Descripción</Label><Textarea id="d" rows={4} value={draft.description} onChange={e => setDraft({ ...draft, description: e.target.value })}/></div>
       <div className="md:col-span-2"><Label htmlFor="r">Resultados (uno por línea)</Label><Textarea id="r" rows={3} value={draft.results} onChange={e => setDraft({ ...draft, results: e.target.value })}/></div>

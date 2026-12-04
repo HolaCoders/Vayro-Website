@@ -63,12 +63,12 @@
 
 :root {
   --radius: 0.625rem;
-  /* Exact supplied palette: Noche, Crema, Bosque, Ámbar, Arcilla. */
-  --night: oklch(0.23737806 0.03405259 247.80186644);
-  --cream: oklch(0.96453638 0.00982949 87.47111635);
-  --forest: oklch(0.47742531 0.07762464 180.63471965);
-  --amber: oklch(0.79060445 0.13374679 79.48400736);
-  --clay: oklch(0.53690680 0.09728383 44.61403568);
+  /* VAYRO brand board: navy (night), cream, crimson (forest slot), light crimson for dark backgrounds (amber slot). */
+  --night: oklch(0.2177 0.0356 251.29);
+  --cream: oklch(0.9591 0.0074 80.72);
+  --forest: oklch(0.4525 0.1618 13.81);
+  --amber: oklch(0.6720 0.1489 7.58);
+  --clay: oklch(0.4525 0.1618 13.81);
   --background: var(--cream);
   --foreground: var(--night);
   --card: var(--cream);
@@ -122,7 +122,7 @@
   --ring: var(--amber);
 }
 @theme inline {
-  --font-display: "Space Grotesk", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
@@ -173,8 +173,8 @@
 .site-header nav { font-size: 13px; }
 .site-header nav a { transition: color .2s; }
 .site-header nav a:hover, .nav-active { color: var(--amber); }
-.wordmark { font-family: var(--font-display); font-size: 38px; font-weight: 700; line-height: 1; display: inline-flex; align-items: baseline; }
-.wordmark-sub { font-family: var(--font-sans); font-size: 8px; margin-left: 9px; font-weight: 500; }
+.wordmark { font-family: var(--font-display); font-size: 34px; font-weight: 500; line-height: 1; display: inline-flex; flex-direction: column; align-items: flex-start; letter-spacing: 0.02em; }
+.wordmark-sub { font-family: var(--font-sans); font-size: 8px; margin-top: 4px; font-weight: 500; letter-spacing: 0.55em; }
 .modern-hero { position: relative; overflow: hidden; background: var(--ink); color: var(--ink-foreground); }
 .hero-photo, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-shade { background: var(--hero-shade); }
@@ -216,3 +216,6 @@ section.bg-secondary span.bg-background { color: var(--night); }
 
 .growth-headline { font-family: var(--font-display); font-size: 64px; font-weight: 500; line-height: 1.08; }
 @media (max-width: 767px) { .growth-headline { font-size: 42px; } }
+
+.section-label { letter-spacing: 0.22em; }
+.hero-title, .page-title, .section-title, .growth-headline { font-weight: 500; letter-spacing: -0.01em; }

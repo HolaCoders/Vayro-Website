@@ -5,6 +5,8 @@ export type CaseKind = 'real' | 'simulation';
 export const KIND_LABEL: Record<CaseKind, string> = { real: 'Proyecto real', simulation: 'Simulación' };
 export const STORAGE_PREFIX = 'storage:';
 export const BUCKET = 'case-studies';
+/** Portfolio filter tags; stored in the case_studies.category column. */
+export const SERVICE_TAGS = ['Branding', 'Campañas', 'Copy & Creatividades', 'Landing Page & CRM', 'Estrategia de marketing', 'Reportes'] as const;
 
 export type CaseStudy = {
   id: string; title: string; kind: CaseKind; category: string; services: string; description: string;
