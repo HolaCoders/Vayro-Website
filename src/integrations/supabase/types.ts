@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           email: string
         }
+        ComputedFields: never
         Insert: {
           email: string
         }
@@ -41,6 +42,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -77,6 +79,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
