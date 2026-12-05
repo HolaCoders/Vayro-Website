@@ -8,3 +8,5 @@
 - [x] Conservar formulario, calendario, seguimiento y agradecimiento.
 - [x] Verificar navegación y presentación en escritorio y móvil.
 - [x] Renovar el branding con la referencia moderna en verde lima y verificar todas las páginas.
+- [ ] Recrear la estructura de la nueva referencia con el branding VAYRO, sin alterar las integraciones.
+- [ ] Verificar la nueva estructura en escritorio y móvil.

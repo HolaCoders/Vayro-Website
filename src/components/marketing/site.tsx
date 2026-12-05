@@ -16,18 +16,22 @@ const navigation = [
   { to: '/case-studies', name: 'Portafolio' },
   { to: '/contact', name: 'Contact' },
 ] as const;
-export function SiteHeader() {
+export function VayroBrand() {
+  return <span className="brand-lockup"><span className="brand-symbol" aria-hidden="true">V</span><span className="wordmark"><span>VAYRO<span className="text-primary">.</span></span><span className="wordmark-sub">MARKETING</span></span></span>;
+}
+
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: s => s.location.pathname });
-  const links = navigation.map(({to, name}) => <Link key={to} to={to} aria-current={pathname === to ? 'page' : undefined} className={pathname === to ? 'nav-active' : ''}>{name}</Link>);
-  return <header className="site-header"><div className="site-container flex items-center justify-between gap-5 py-5">
-    <Link to="/" className="wordmark" aria-label="VAYRO Marketing, inicio"><span>VAYRO<span className="text-primary">.</span></span><span className="wordmark-sub">MARKETING</span></Link>
-    <nav aria-label="Navegación principal" className="hidden items-center gap-6 lg:flex">{links}</nav>
-    <div className="flex items-center gap-3"><Button asChild className="hidden sm:inline-flex rounded-full px-5 h-11"><Link to="/contact">Hablemos <ArrowUpRight /></Link></Button><Button variant="ghost" size="icon" className="lg:hidden text-foreground" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</Button></div>
-  </div>{open && <nav aria-label="Navegación móvil" className="site-container flex flex-col gap-5 pb-7 lg:hidden" onClick={() => setOpen(false)}>{links}</nav>}</header>;
+  const links = navigation.map(({ to, name }) => <Link key={to} to={to} aria-current={pathname === to ? 'page' : undefined} className={pathname === to ? 'nav-active' : ''}>{name}</Link>);
+  return <header className={overlay ? 'site-header site-header--overlay' : 'site-header'}><div className="site-container flex items-center justify-between gap-5 py-5">
+    <Link to="/" aria-label="VAYRO Marketing, inicio"><VayroBrand /></Link>
+    <nav aria-label="Navegación principal" className="hidden items-center gap-2 lg:flex">{links}</nav>
+    <div className="flex items-center gap-3"><Button asChild className="hidden sm:inline-flex rounded-full px-5 h-11"><Link to="/contact">Hablemos <ArrowUpRight /></Link></Button><Button variant="ghost" size="icon" className="header-menu lg:hidden text-foreground" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button></div>
+  </div>{open && <nav aria-label="Navegación móvil" className="site-mobile-nav site-container flex flex-col gap-2 pb-7 lg:hidden" onClick={() => setOpen(false)}>{links}</nav>}</header>;
 }
 export function SiteFooter() {
-  return <footer className="bg-ink text-ink-foreground"><div className="site-container py-14"><div className="flex flex-col justify-between gap-8 md:flex-row"><Link to="/" className="wordmark"><span>VAYRO<span className="text-primary">.</span></span><span className="wordmark-sub">MARKETING</span></Link><p className="max-w-sm text-xl font-display">Growth Beyond<br/>Visibility.</p><nav aria-label="Navegación del pie" className="flex flex-wrap gap-5 text-sm">{navigation.map(n => <Link key={n.to} to={n.to}>{n.name}</Link>)}</nav></div><div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-ink-foreground/20 pt-6 text-xs text-ink-foreground/60"><span>© 2026 VAYRO.MARKETING</span><span>Clínicas estéticas · Real estate · E-commerce · Hospitality</span></div></div></footer>;
+  return <footer className="bg-ink text-ink-foreground"><div className="site-container py-14"><div className="flex flex-col justify-between gap-8 md:flex-row"><Link to="/" aria-label="VAYRO Marketing, inicio"><VayroBrand /></Link><p className="max-w-sm text-xl font-display">Growth Beyond<br />Visibility.</p><nav aria-label="Navegación del pie" className="flex flex-wrap gap-5 text-sm">{navigation.map(n => <Link key={n.to} to={n.to}>{n.name}</Link>)}</nav></div><div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-ink-foreground/20 pt-6 text-xs text-ink-foreground/60"><span>© 2026 VAYRO.MARKETING</span><span>Clínicas estéticas · Real estate · E-commerce · Hospitality</span></div></div></footer>;
 }
 export function SectionLabel({children}: {children: ReactNode}) { return <p className="section-label"><span/> {children}</p>; }
 export function AboutSection({full = false}: {full?: boolean}) {
