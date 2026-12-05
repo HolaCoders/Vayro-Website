@@ -76,12 +76,12 @@ export function ContactForm() {
         <Button asChild variant="outline" className="mt-8 h-12 rounded-full"><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp <MessageCircle /></a></Button>
         <p className="mt-3 text-xs text-muted-foreground">+1 809 849 7534</p>
         <div className="mt-10 grid gap-5 text-sm sm:grid-cols-3">
-          <div className="flex items-start gap-3"><CalendarDays className="shrink-0 text-primary" size={22} strokeWidth={1.4} />Consulta gratuita sin compromiso</div>
-          <div className="flex items-start gap-3"><FileText className="shrink-0 text-primary" size={22} strokeWidth={1.4} />Análisis personalizado de tu marca</div>
-          <div className="flex items-start gap-3"><Zap className="shrink-0 text-primary" size={22} strokeWidth={1.4} />Propuesta adaptada a tus objetivos</div>
+          <div className="flex items-start gap-3"><CalendarDays className="shrink-0 text-foreground" size={22} strokeWidth={1.4} />Consulta gratuita sin compromiso</div>
+          <div className="flex items-start gap-3"><FileText className="shrink-0 text-foreground" size={22} strokeWidth={1.4} />Análisis personalizado de tu marca</div>
+          <div className="flex items-start gap-3"><Zap className="shrink-0 text-foreground" size={22} strokeWidth={1.4} />Propuesta adaptada a tus objetivos</div>
         </div>
       </div>
-      <form onSubmit={onSubmit} className="grid gap-6 rounded-sm border border-border bg-card p-8 sm:grid-cols-2">
+      <form onSubmit={onSubmit} className="grid gap-6 rounded-3xl border border-border bg-card p-6 shadow-sm sm:grid-cols-2 sm:p-8">
         <Field label="Nombre" name="nombre" />
         <Field label="Apellido" name="apellido" />
         <Field label="Correo electrónico" name="correo" type="email" />
@@ -101,11 +101,11 @@ export function ContactForm() {
           <span className="text-xs text-muted-foreground">¿Cuál es tu principal desafío? *</span>
           <textarea name="mensaje" rows={3} required maxLength={1000} placeholder="¿Qué necesitas? ¿Cuáles son tus objetivos?" className="mt-2 w-full border border-input bg-transparent p-3 text-sm outline-none focus:border-primary" />
         </label>
-        <Button disabled={state === "sending"} className="flex items-center justify-center gap-3 h-auto whitespace-normal rounded-md bg-primary py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-primary-foreground transition hover:opacity-90 disabled:opacity-60 sm:col-span-2">
+        <Button disabled={state === "sending"} className="flex h-12 items-center justify-center gap-3 whitespace-normal rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-60 sm:col-span-2">
           {state === "sending" ? "Enviando..." : "Agendar consulta"} <ArrowRight size={14} />
         </Button>
-        {state === "ok" && <p className="text-sm text-primary sm:col-span-2">¡Gracias! Tu cita fue agendada y recibirás una invitación en tu correo.</p>}
-        {state === "okNoCal" && <p className="text-sm text-primary sm:col-span-2">¡Gracias! Recibimos tu solicitud y te confirmaremos la hora pronto.</p>}
+        {state === "ok" && <p className="text-sm font-medium text-foreground sm:col-span-2">¡Gracias! Tu cita fue agendada y recibirás una invitación en tu correo.</p>}
+        {state === "okNoCal" && <p className="text-sm font-medium text-foreground sm:col-span-2">¡Gracias! Recibimos tu solicitud y te confirmaremos la hora pronto.</p>}
         {state === "error" && <p className="text-sm text-destructive sm:col-span-2">{err}</p>}
       </form>
     </section>

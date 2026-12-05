@@ -62,36 +62,37 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  /* VAYRO brand board: navy (night), cream, crimson (forest slot), light crimson for dark backgrounds (amber slot). */
-  --night: oklch(0.2177 0.0356 251.29);
-  --cream: oklch(0.9591 0.0074 80.72);
-  --forest: oklch(0.4525 0.1618 13.81);
-  --amber: oklch(0.6720 0.1489 7.58);
-  --clay: oklch(0.4525 0.1618 13.81);
+  --radius: 1.25rem;
+  /* VAYRO modern identity: warm white, deep green-charcoal and electric lime. */
+  --night: oklch(0.23582997 0.01834309 158.30356279);
+  --cream: oklch(0.96800374 0.00668866 115.70509571);
+  --forest: oklch(0.33360168 0.02332416 154.75125954);
+  --amber: oklch(0.89854677 0.20309168 127.04573140);
+  --clay: oklch(0.33360168 0.02332416 154.75125954);
+  --sage: oklch(0.92770640 0.01313085 130.78440510);
   --background: var(--cream);
   --foreground: var(--night);
   --card: var(--cream);
   --card-foreground: var(--night);
   --popover: var(--cream);
   --popover-foreground: var(--night);
-  --primary: var(--forest);
-  --primary-foreground: var(--cream);
-  --secondary: var(--forest);
-  --secondary-foreground: var(--cream);
-  --muted: color-mix(in oklch, var(--forest) 7%, var(--cream));
-  --muted-foreground: color-mix(in oklch, var(--night) 73%, var(--cream));
-  --accent: color-mix(in oklch, var(--forest) 12%, var(--cream));
+  --primary: var(--amber);
+  --primary-foreground: var(--night);
+  --secondary: var(--sage);
+  --secondary-foreground: var(--night);
+  --muted: color-mix(in oklch, var(--night) 5%, var(--cream));
+  --muted-foreground: color-mix(in oklch, var(--night) 68%, var(--cream));
+  --accent: color-mix(in oklch, var(--amber) 22%, var(--cream));
   --accent-foreground: var(--night);
-  --destructive: var(--clay);
+  --destructive: oklch(0.55 0.19 25);
   --destructive-foreground: var(--cream);
-  --border: color-mix(in oklch, var(--night) 17%, var(--cream));
-  --input: color-mix(in oklch, var(--night) 30%, var(--cream));
+  --border: color-mix(in oklch, var(--night) 12%, var(--cream));
+  --input: color-mix(in oklch, var(--night) 24%, var(--cream));
   --ring: var(--forest);
-  --chart-1: var(--forest);
-  --chart-2: var(--amber);
+  --chart-1: var(--amber);
+  --chart-2: var(--forest);
   --chart-3: var(--night);
-  --chart-4: var(--clay);
+  --chart-4: var(--sage);
   --chart-5: var(--cream);
   --sidebar: var(--night);
   --sidebar-foreground: var(--cream);
@@ -107,12 +108,14 @@
 .dark {
   --background: var(--night);
   --foreground: var(--cream);
-  --card: var(--night);
+  --card: var(--forest);
   --card-foreground: var(--cream);
-  --popover: var(--night);
+  --popover: var(--forest);
   --popover-foreground: var(--cream);
   --primary: var(--amber);
   --primary-foreground: var(--night);
+  --secondary: var(--forest);
+  --secondary-foreground: var(--cream);
   --muted: color-mix(in oklch, var(--cream) 8%, var(--night));
   --muted-foreground: color-mix(in oklch, var(--cream) 75%, var(--night));
   --accent: var(--forest);
@@ -122,7 +125,7 @@
   --ring: var(--amber);
 }
 @theme inline {
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Space Grotesk", "Manrope", system-ui, sans-serif;
   --font-sans: "Manrope", system-ui, sans-serif;
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
@@ -166,56 +169,57 @@
   .vayro-float, .vayro-pop, .vayro-sparkle { animation: none; }
 }
 
-/* Contemporary marketing studio */
-:root { --hero-shade: linear-gradient(90deg, var(--ink) 0%, color-mix(in oklch, var(--ink) 85%, transparent) 33%, color-mix(in oklch, var(--ink) 10%, transparent) 72%); }
+/* Modern VAYRO identity */
+:root { --hero-shade: linear-gradient(90deg, color-mix(in oklch, var(--ink) 96%, transparent) 0%, color-mix(in oklch, var(--ink) 76%, transparent) 42%, color-mix(in oklch, var(--ink) 12%, transparent) 78%); }
 .site-container { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 32px; }
-.site-header { background: var(--ink); color: var(--ink-foreground); position: relative; z-index: 20; }
-.site-header nav { font-size: 13px; }
-.site-header nav a { transition: color .2s; }
-.site-header nav a:hover, .nav-active { color: var(--amber); }
-.wordmark { font-family: var(--font-display); font-size: 34px; font-weight: 500; line-height: 1; display: inline-flex; flex-direction: column; align-items: flex-start; letter-spacing: 0.02em; }
-.wordmark-sub { font-family: var(--font-sans); font-size: 8px; margin-top: 4px; font-weight: 500; letter-spacing: 0.55em; }
-.modern-hero { position: relative; overflow: hidden; background: var(--ink); color: var(--ink-foreground); }
+.site-header { background: var(--background); color: var(--foreground); position: relative; z-index: 20; }
+.site-header nav { font-size: 12px; font-weight: 600; }
+.site-header nav a { padding: 10px 13px; border-radius: 999px; transition: background-color .2s, color .2s; }
+.site-header nav a:hover, .site-header .nav-active { background: var(--secondary); color: var(--foreground); }
+.wordmark { font-family: var(--font-display); font-size: 27px; font-weight: 700; line-height: 1; display: inline-flex; flex-direction: column; align-items: flex-start; letter-spacing: -0.045em; }
+.wordmark-sub { font-family: var(--font-sans); font-size: 7px; margin-top: 5px; font-weight: 700; letter-spacing: 0.42em; }
+.modern-hero { position: relative; overflow: hidden; background: var(--ink); color: var(--ink-foreground); width: calc(100% - 32px); max-width: 1400px; margin: 0 auto 24px; border-radius: 32px; }
+.modern-hero .site-container { padding-top: 88px; padding-bottom: 88px; }
 .hero-photo, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-shade { background: var(--hero-shade); }
 .hero-title { font-family: var(--font-display); font-size: 76px; line-height: 1.02; font-weight: 600; }
 .hero-subtitle { font-size: 52px; line-height: 1.12; display: inline-block; margin-top: 14px; }
-.section-label { display: flex; gap: 10px; align-items: center; font-size: 11px; text-transform: uppercase; color: var(--muted-foreground); }
-.section-label span { width: 8px; height: 8px; border-radius: 50%; background: var(--clay); flex-shrink: 0; }
-.section-title { font-family: var(--font-display); font-size: 40px; font-weight: 500; line-height: 1.15; margin-top: 20px; }
-.page-title { font-family: var(--font-display); font-size: 64px; font-weight: 600; line-height: 1.1; }
-.service-item { padding: 30px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
-.service-item:hover { background: var(--accent); }
+.section-label { display: flex; gap: 10px; align-items: center; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted-foreground); letter-spacing: 0.16em; }
+.section-label span { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); flex-shrink: 0; box-shadow: 0 0 0 4px color-mix(in oklch, var(--amber) 22%, transparent); }
+.section-title { font-family: var(--font-display); font-size: 42px; font-weight: 500; line-height: 1.1; margin-top: 20px; }
+.page-title { font-family: var(--font-display); font-size: 64px; font-weight: 600; line-height: 1.06; }
+.service-item { padding: 30px; margin: 6px; border: 1px solid var(--border); border-radius: 24px; transition: background-color .2s, transform .2s; }
+.service-item:hover { background: var(--accent); transform: translateY(-2px); }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 @media(max-width: 767px) {
- .site-container { padding-inline: 24px; }
+ .site-container { padding-inline: 22px; }
+ .modern-hero { width: calc(100% - 24px); border-radius: 24px; }
+ .modern-hero .site-container { padding-top: 64px; padding-bottom: 64px; }
  .hero-title { font-size: 54px; }
  .hero-subtitle { font-size: 38px; }
  .section-title { font-size: 32px; }
- .page-title { font-size: 44px; }
+ .page-title { font-size: 42px; }
  .hero-photo { object-position: 60% center; }
- .hero-shade { background: color-mix(in oklch, var(--ink) 72%, transparent); }
- .service-item { padding: 24px 16px; }
+ .hero-shade { background: color-mix(in oklch, var(--ink) 76%, transparent); }
+ .service-item { padding: 24px 20px; margin: 6px 0; }
 }
-@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .group img { transition: none; } }
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .group img, .service-item { transition: none; } }
 
-/* Amber is reserved for Noche; cream carries small text on Bosque. */
-.site-header, .modern-hero, footer.bg-ink, main.bg-ink {
+/* Lime always carries dark text; secondary sections stay light and quiet. */
+.modern-hero, footer.bg-ink, main.bg-ink {
   --primary: var(--amber);
   --primary-foreground: var(--night);
   --ring: var(--amber);
 }
 section.bg-secondary { color: var(--secondary-foreground); }
 section.bg-secondary .text-muted-foreground,
-section.bg-secondary .section-label { color: color-mix(in oklch, var(--cream) 85%, var(--forest)); }
-section.bg-secondary .text-primary,
-section.bg-secondary a.text-foreground { color: var(--cream); }
-section.bg-secondary .section-label span { background: var(--cream); }
-section.bg-secondary .divide-border > :not(:last-child) { border-color: color-mix(in oklch, var(--cream) 25%, var(--forest)); }
+section.bg-secondary .section-label { color: color-mix(in oklch, var(--night) 68%, var(--sage)); }
+section.bg-secondary .section-label span { background: var(--forest); box-shadow: none; }
+section.bg-secondary .divide-border > :not(:last-child) { border-color: color-mix(in oklch, var(--night) 16%, var(--sage)); }
 section.bg-secondary span.bg-background { color: var(--night); }
 
-.growth-headline { font-family: var(--font-display); font-size: 64px; font-weight: 500; line-height: 1.08; }
-@media (max-width: 767px) { .growth-headline { font-size: 42px; } }
+.growth-headline { font-family: var(--font-display); font-size: 68px; font-weight: 600; line-height: 1.02; }
+@media (max-width: 767px) { .growth-headline { font-size: 43px; } }
 
-.section-label { letter-spacing: 0.22em; }
-.hero-title, .page-title, .section-title, .growth-headline { font-weight: 500; letter-spacing: -0.01em; }
+.hero-title, .page-title, .section-title, .growth-headline { letter-spacing: -0.045em; }
+footer .wordmark { letter-spacing: -0.045em; }
